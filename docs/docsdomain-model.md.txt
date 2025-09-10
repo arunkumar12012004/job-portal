@@ -1,0 +1,34 @@
+# Domain model - Job Posting & Application Portal
+
+## Entities
+### User
+- id (integer)
+- email (string) - unique
+- password_hash (string)
+- full_name (string)
+- role (candidate | employer | admin)
+- created_at (datetime)
+
+### Job
+- id (integer)
+- employer_id (references User.id)
+- title (string)
+- description (text)
+- location (string)
+- employment_type (string)
+- status (open | closed)
+- posted_at (datetime)
+
+### Application
+- id (integer)
+- job_id (references Job.id)
+- candidate_id (references User.id)
+- resume_url (string)
+- cover_letter (text)
+- status (applied | shortlisted | rejected | accepted)
+- applied_at (datetime)
+
+## Relationships
+- One **Employer (User)** → many **Jobs**.
+- One **Job** → many **Applications**.
+- One **Candidate (User)** → many **Applications**.
